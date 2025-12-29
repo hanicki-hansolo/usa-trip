@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>USA Trip – Los Angeles & San Francisco (11–18.01.2026)</title>
+  <meta name="description" content="Plan wyjazdu USA: LA + SF, mecze NBA, Alcatraz, mapy i ważne kontakty." />
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel: rgba(255,255,255,.08);
+      --panel2: rgba(255,255,255,.12);
+      --text:#eaf0ff;
+      --muted: rgba(234,240,255,.72);
+      --brand:#7c5cff;
+      --brand2:#21d4fd;
+      --ok:#34d399;
+      --warn:#fbbf24;
+      --danger:#fb7185;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 24px;
+      --max: 1120px;
+      --border: 1px solid rgba(255,255,255,.10);
+      --blur: blur(14px);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 0%, rgba(124,92,255,.35), transparent 55%),
+        radial-gradient(900px 600px at 90% 10%, rgba(33,212,253,.30), transparent 55%),
+        radial-gradient(800px 600px at 40% 90%, rgba(52,211,153,.18), transparent 55%),
+        var(--bg);
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 90px;}
+    .topbar{
+      display:flex; gap:12px; align-items:center; justify-content:space-between;
+      padding:14px 16px; border:var(--border); border-radius:999px;
+      background: rgba(255,255,255,.06);
+      backdrop-filter: var(--blur);
+      box-shadow: var(--shadow);
+      position: sticky; top: 14px; z-index: 30;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 12px 24px rgba(124,92,255,.25);
+    }
+    .nav{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .chip{
+      text-decoration:none;
+      padding:10px 12px;
+      border-radius:999px;
+      border:var(--border);
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      font-weight:600;
+      font-size: 13px;
+      transition: .2s ease;
+      white-space: nowrap;
+    }
+    .chip:hover{transform: translateY(-1px); background: rgba(255,255,255,.10); color:var(--text)}
+    .cta{
+      text-decoration:none;
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:800;
+      font-size: 13px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 14px 34px rgba(124,92,255,.30);
+      border: 0;
+    }
+
+    .hero{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr}
+    }
+    .card{
+      border:var(--border);
+      border-radius: var(--radius2);
+      background: rgba(255,255,255,.06);
+      backdrop-filter: var(--blur);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .heroMain{padding:22px}
+    .kicker{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:var(--border);
+      background: rgba(255,255,255,.05);
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px; background: var(--ok);
+      box-shadow: 0 0 0 6px rgba(52,211,153,.15);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .lead{
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0 0 18px;
+    }
+    .actions{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex; gap:10px; align-items:center; justify-content:center;
+      padding:12px 14px;
+      border-radius: 14px;
+      border: var(--border);
+      background: rgba(255,255,255,.06);
+      text-decoration:none;
+      font-weight: 800;
+      color: var(--text);
+      transition: .2s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.12)}
+    .btnPrimary{
+      border:0;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 16px 36px rgba(124,92,255,.25);
+    }
+    .btnSmall{padding:10px 12px; border-radius: 12px; font-size: 13px}
+    .icon{
+      width:18px; height:18px; display:inline-block;
+    }
+
+    .heroSide{
+      display:flex; flex-direction:column;
+    }
+    .img{
+      height: 200px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.55)),
+        url("https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1200&q=70");
+      background-size: cover;
+      background-position: center;
+    }
+    .img2{
+      height: 180px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.55)),
+        url("https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=1200&q=70");
+      background-size: cover;
+      background-position: center;
+    }
+    .sideBody{padding:16px}
+    .sideTitle{margin:0; font-size:16px; font-weight:900}
+    .sideText{margin:8px 0 0; color:var(--muted); line-height:1.55; font-size:14px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .section{margin-top: 22px}
+    .section h2{
+      margin: 0 0 12px;
+      font-size: 20px;
+      letter-spacing: -.01em;
+    }
+
+    .timeline{padding:16px 16px 6px}
+    .day{
+      border: var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.05);
+      padding: 14px;
+      margin: 0 0 12px;
+    }
+    .dayHead{
+      display:flex; gap:10px; align-items:baseline; justify-content:space-between; flex-wrap:wrap;
+      margin-bottom: 10px;
+    }
+    .dayTitle{font-weight: 950; font-size: 15px}
+    .dayMeta{color: var(--muted); font-weight: 800; font-size: 12px}
+    .items{
+      display:grid; gap:10px;
+    }
+    .item{
+      border: var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(255,255,255,.04);
+      display:grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+      align-items:start;
+    }
+    @media (max-width: 520px){
+      .item{grid-template-columns:1fr}
+    }
+    .time{
+      font-weight: 950;
+      color: rgba(234,240,255,.92);
+      font-size: 12px;
+      letter-spacing: .2px;
+    }
+    .place{
+      font-weight: 950;
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+    .desc{
+      margin:0 0 8px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 13px;
+    }
+    .links{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 980px){
+      .split{grid-template-columns:1fr}
+    }
+    .panelPad{padding:16px}
+    .callout{
+      border-radius: var(--radius);
+      border: var(--border);
+      padding: 14px;
+      background: rgba(255,255,255,.05);
+      display:grid; gap:8px;
+    }
+    .callout strong{font-size:14px}
+    .callout p{margin:0; color:var(--muted); line-height:1.55; font-size:13px}
+
+    .contactList{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 720px){
+      .contactList{grid-template-columns:1fr}
+    }
+    .contactCard{
+      border: var(--border);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.05);
+      padding: 14px;
+    }
+    .contactCard .who{font-weight: 950; margin:0 0 8px}
+    .contactCard .line{color:var(--muted); margin:0 0 8px; font-size:13px; line-height:1.5}
+    .tel{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius: 14px;
+      border: var(--border);
+      background: rgba(255,255,255,.06);
+      text-decoration:none;
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .tel:hover{background: rgba(255,255,255,.12)}
+    .tel small{color:var(--muted); font-weight:800}
+
+    .footer{
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      opacity: .9;
+      padding: 10px 0 0;
+      border-top: var(--border);
+    }
+
+    .sticky{
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      padding: 12px 12px 16px;
+      z-index: 40;
+      background: linear-gradient(180deg, transparent, rgba(11,16,32,.92) 30%, rgba(11,16,32,.98));
+    }
+    .stickyInner{
+      max-width: var(--max);
+      margin: 0 auto;
+      display:flex;
+      gap:10px;
+      justify-content:space-between;
+      align-items:center;
+      border: var(--border);
+      border-radius: 999px;
+      padding: 10px 10px;
+      background: rgba(255,255,255,.06);
+      backdrop-filter: var(--blur);
+      box-shadow: var(--shadow);
+    }
+    .stickyText{
+      display:flex; flex-direction:column; gap:2px;
+      padding-left: 6px;
+    }
+    .stickyText strong{font-size:13px}
+    .stickyText span{color:var(--muted); font-size:12px}
+    .stickyBtns{display:flex; gap:10px; flex-wrap:wrap}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:13px; font-weight:950; line-height:1.1">USA Trip</div>
+          <div style="font-size:12px; color:var(--muted); font-weight:800">LA + SF • 11–18.01.2026</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Sekcje">
+        <a class="chip" href="#plan">Plan</a>
+        <a class="chip" href="#maps">Mapy</a>
+        <a class="chip" href="#alcatraz">Alcatraz</a>
+        <a class="chip" href="#contacts">Kontakty</a>
+      </nav>
+
+      <a class="cta" href="#downloads">PDF</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card heroMain">
+        <div class="kicker">
+          <span class="badge"><span class="dot"></span> gotowe do uzycia na telefonie</span>
+          <span class="badge">mecze NBA + zwiedzanie</span>
+          <span class="badge">mapy LA / SF</span>
+        </div>
+
+        <h1>Plan wyjazdu USA: Los Angeles → San Francisco</h1>
+        <p class="lead">
+          Harmonogram dzien po dniu (z godzinami, czasem pobytu i linkami do Google Maps),
+          najlepszy slot na Alcatraz oraz wazne kontakty na wyjazd.
+        </p>
+
+        <div class="actions" id="downloads">
+          <!-- Podmien tutaj linki do plikow PDF w zaleznosci gdzie je wrzucisz -->
+          <a class="btn btnPrimary" href="#" id="pdfMain">Pobierz PDF (FULL)</a>
+          <a class="btn" href="https://www.google.com/maps/dir/Los+Angeles/Griffith+Observatory/Crypto.com+Arena/Intuit+Dome/San+Francisco/Pier+33/Golden+Gate+Bridge" target="_blank" rel="noopener">Otworz cala trase</a>
+          <a class="btn" href="#contacts">Wazne kontakty</a>
+        </div>
+
+        <div style="margin-top:14px; color:var(--muted); font-size:12px; line-height:1.6">
+          Tip: wklej link do PDF w przycisku <b>Pobierz PDF</b> po deployu (np. /pdf/USA_trip_plan.pdf).
+        </div>
+      </div>
+
+      <aside class="card heroSide">
+        <div class="img" role="img" aria-label="Golden Gate Bridge photo"></div>
+        <div class="sideBody">
+          <p class="sideTitle">Najwazniejsze highlighty</p>
+          <p class="sideText">
+            Griffith Observatory, Santa Monica & Venice, nowoczesne areny NBA w LA,
+            Golden Gate, Cable Car i poranna wyprawa na Alcatraz.
+          </p>
+        </div>
+        <div class="img2" role="img" aria-label="Los Angeles skyline photo"></div>
+      </aside>
+    </section>
+
+    <!-- PLAN -->
+    <section class="section card" id="plan">
+      <div class="timeline">
+        <h2>Plan dzien po dniu</h2>
+
+        <!-- DAY 1 -->
+        <div class="day">
+          <div class="dayHead">
+            <div class="dayTitle">Day 1 – Arrival Los Angeles (11.01)</div>
+            <div class="dayMeta">jet lag friendly • wieczorny viewpoint</div>
+          </div>
+          <div class="items">
+            <div class="item">
+              <div class="time">11:45–17:05</div>
+              <div>
+                <div class="place">LAX Airport</div>
+                <p class="desc">Glowne lotnisko Los Angeles. Odprawa paszportowa potrafi zajac 20–180 min w zaleznosci od kolejki.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=LAX+Airport" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">check-in + 1–2h</div>
+              <div>
+                <div class="place">E-Central Downtown Hotel</div>
+                <p class="desc">Baza w Downtown LA blisko aren i jedzenia. Idealna na szybkie przemieszczanie sie w dni meczowe.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=1020+S+Figueroa+St,+Los+Angeles" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">19:00–21:00</div>
+              <div>
+                <div class="place">Griffith Observatory</div>
+                <p class="desc">Najlepszy panoramiczny widok na miasto. Najlepsze swiatlo i klimat jest w okolicach zachodu.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Griffith+Observatory" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 2 -->
+        <div class="day">
+          <div class="dayHead">
+            <div class="dayTitle">Day 2 – Downtown LA + Clippers Game (12.01)</div>
+            <div class="dayMeta">zwiedzanie + mecz 19:30</div>
+          </div>
+          <div class="items">
+            <div class="item">
+              <div class="time">10:00–11:00</div>
+              <div>
+                <div class="place">The Last Bookstore</div>
+                <p class="desc">Ikoniczna ksiegarnia z fotogenicznym wnetrzem. Szybkie must-see w Downtown.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=The+Last+Bookstore+LA" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">11:15–12:00</div>
+              <div>
+                <div class="place">Walt Disney Concert Hall</div>
+                <p class="desc">Architektoniczna perla Gehry’ego. Z zewnatrz robi wrazenie, w srodku warto wejsc choc na chwile.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Walt+Disney+Concert+Hall" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">12:30–14:00</div>
+              <div>
+                <div class="place">OUE Skyspace</div>
+                <p class="desc">Punkt widokowy z miejskim panorama. Najlepszy w dziennym swietle – szybko „odhacza” skyline LA.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=OUE+Skyspace+LA" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">17:30–22:00</div>
+              <div>
+                <div class="place">Intuit Dome (Clippers)</div>
+                <p class="desc">Jedna z najnowoczesniejszych aren NBA. Warto byc wczesniej dla security i ogarniecia wejsc.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Intuit+Dome" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 3 -->
+        <div class="day">
+          <div class="dayHead">
+            <div class="dayTitle">Day 3 – Lakers Game Day (13.01)</div>
+            <div class="dayMeta">regeneracja + mecz 19:30</div>
+          </div>
+          <div class="items">
+            <div class="item">
+              <div class="time">do 16:30</div>
+              <div>
+                <div class="place">Downtown LA Free Time</div>
+                <p class="desc">Buffer na zmeczenie i spontaniczne decyzje. Najlepszy moment na spokojny lunch lub zakupy.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Downtown+Los+Angeles" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">18:30–22:00</div>
+              <div>
+                <div class="place">Crypto.com Arena (Lakers)</div>
+                <p class="desc">Ikoniczna arena NBA w centrum miasta. Z hotelu da sie dojsc pieszo – to duza oszczednosc czasu.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Crypto.com+Arena" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 4 -->
+        <div class="day">
+          <div class="dayHead">
+            <div class="dayTitle">Day 4 – Classic LA + Thousand Oaks Dinner (14.01)</div>
+            <div class="dayMeta">bez meczu • najlepszy dzien na kolacje u kuzynki</div>
+          </div>
+          <div class="items">
+            <div class="item">
+              <div class="time">09:30–11:00</div>
+              <div>
+                <div class="place">Hollywood Walk of Fame</div>
+                <p class="desc">Klasyczny, turystyczny punkt LA z gwiazdami na chodniku. Wystarczy 60–90 min, zeby poczuc klimat.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Hollywood+Walk+of+Fame" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">12:00–13:00</div>
+              <div>
+                <div class="place">Rodeo Drive</div>
+                <p class="desc">Symbol Beverly Hills i luksusu. Krotki spacer w zupelnosci wystarczy – to bardziej vibe niz atrakcja „na dlugo”.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Rodeo+Drive" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">14:30–16:00</div>
+              <div>
+                <div class="place">Santa Monica Pier</div>
+                <p class="desc">Kalifornijski klasyk: ocean, molo, lunapark. Idealne na foty i „poczucie zachodniego wybrzeza”.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Santa+Monica+Pier" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">16:15–17:45</div>
+              <div>
+                <div class="place">Drive to Thousand Oaks</div>
+                <p class="desc">Przejazd na polnocny-zachod od LA. Wyjazd ok. 16:15 daje bufor na ruch drogowy przed kolacja o 19:00.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Thousand+Oaks+California" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">19:00–21:00</div>
+              <div>
+                <div class="place">Family Dinner – 3323 Montagne Way</div>
+                <p class="desc">Kolacja u kuzynki w Thousand Oaks. Najlepszy dzien na taki wypad bez strat na meczach i przelotach.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=3323+Montagne+Way+Thousand+Oaks+CA+91362" target="_blank" rel="noopener">Google Maps</a>
+                  <a class="btn btnSmall" href="https://www.google.com/maps/dir/1020+S+Figueroa+St,+Los+Angeles,+CA/3323+Montagne+Way,+Thousand+Oaks,+CA+91362" target="_blank" rel="noopener">Trasa z hotelu</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 5 -->
+        <div class="day">
+          <div class="dayHead">
+            <div class="dayTitle">Day 5 – Flight to San Francisco + Warriors Game (15.01)</div>
+            <div class="dayMeta">przelot + SF highlights + mecz</div>
+          </div>
+          <div class="items">
+            <div class="item">
+              <div class="time">~13:00</div>
+              <div>
+                <div class="place">Club Quarters Embarcadero Hotel</div>
+                <p class="desc">Hotel blisko waterfrontu i dzielnicy finansowej. Wygodna baza do spacerow po SF.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=424+Clay+Street+San+Francisco" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">14:30–15:30</div>
+              <div>
+                <div class="place">Cable Car – Powell Street</div>
+                <p class="desc">Zabytkowy tramwaj SF i turystyczny symbol miasta. Szybka, przyjemna przejazdzka i dobre foty.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Powell+Street+Cable+Car" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">16:00–17:00</div>
+              <div>
+                <div class="place">Golden Gate Bridge</div>
+                <p class="desc">Najbardziej rozpoznawalny most w USA. Najlepiej w dziennym swietle (wiatr i mgla bywaja nagle).</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Golden+Gate+Bridge" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">17:30–22:00</div>
+              <div>
+                <div class="place">Chase Center (Warriors)</div>
+                <p class="desc">Nowoczesna arena NBA i dom Warriors. Warto byc wczesniej na wejscie i „arena experience”.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Chase+Center" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 6 -->
+        <div class="day">
+          <div class="dayHead">
+            <div class="dayTitle">Day 6 – Alcatraz + SF Walks (16.01)</div>
+            <div class="dayMeta">najlepszy poranny slot na Alcatraz</div>
+          </div>
+          <div class="items">
+            <div class="item">
+              <div class="time">08:30–11:30</div>
+              <div>
+                <div class="place">Pier 33 – Alcatraz Ferry</div>
+                <p class="desc">Terminal promowy na Alcatraz. Rano jest spokojniej, mniej wiatru i mniej tlumow.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Pier+33+San+Francisco" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">12:00–13:30</div>
+              <div>
+                <div class="place">Fisherman’s Wharf</div>
+                <p class="desc">Najpopularniejsza turystyczna okolica SF. Idealna na szybki seafood lunch i spacer.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Fishermans+Wharf" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">14:00–14:45</div>
+              <div>
+                <div class="place">Lombard Street</div>
+                <p class="desc">„Najbardziej kreta ulica swiata”. To szybki photo stop, ale warto zobaczyc na zywo.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Lombard+Street" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- DAY 7 -->
+        <div class="day">
+          <div class="dayHead">
+            <div class="dayTitle">Day 7 – Return Flight / Optional Portland (17.01)</div>
+            <div class="dayMeta">wylot do PL lub opcja Portland</div>
+          </div>
+          <div class="items">
+            <div class="item">
+              <div class="time">popoludnie / wieczor</div>
+              <div>
+                <div class="place">SFO – San Francisco International Airport</div>
+                <p class="desc">Wylot z San Francisco do Polski (przylot nastepnego dnia). Warto byc z wyprzedzeniem na security.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=San+Francisco+International+Airport" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="time">rano (opcjonalnie)</div>
+              <div>
+                <div class="place">Portland (extension)</div>
+                <p class="desc">Opcjonalne przedluzenie wyjazdu o Portland. Dla wybranej grupy z dodatkowym meczem NBA.</p>
+                <div class="links">
+                  <a class="btn btnSmall" href="https://maps.google.com/?q=Portland+Oregon" target="_blank" rel="noopener">Google Maps</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MAPS -->
+    <section class="section split" id="maps">
+      <div class="card panelPad">
+        <h2>Mapa: Los Angeles (LA)</h2>
+        <div class="callout">
+          <strong>LA route (one-click)</strong>
+          <p>Hotel, Downtown, aren'y NBA, Hollywood, Santa Monica i Venice w jednej trasie.</p>
+          <div class="links">
+            <a class="btn btnSmall btnPrimary" href="https://www.google.com/maps/dir/E-Central+Downtown+Los+Angeles/The+Last+Bookstore/Walt+Disney+Concert+Hall/OUE+Skyspace/Griffith+Observatory/Crypto.com+Arena/Intuit+Dome/Santa+Monica+Pier/Venice+Beach" target="_blank" rel="noopener">Otworz LA map</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card panelPad">
+        <h2>Mapa: San Francisco (SF)</h2>
+        <div class="callout">
+          <strong>SF route (one-click)</strong>
+          <p>Hotel, Pier 33 (Alcatraz), Wharf, Lombard, Golden Gate i Chase Center.</p>
+          <div class="links">
+            <a class="btn btnSmall btnPrimary" href="https://www.google.com/maps/dir/Club+Quarters+Hotel+Embarcadero/Pier+33+Alcatraz/Fishermans+Wharf/Lombard+Street/Golden+Gate+Bridge/Chase+Center" target="_blank" rel="noopener">Otworz SF map</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALCATRAZ -->
+    <section class="section card panelPad" id="alcatraz">
+      <h2>Alcatraz – kiedy najlepiej?</h2>
+      <div class="split">
+        <div class="callout">
+          <strong>Najlepszy slot: rano (08:30–11:30)</strong>
+          <p>Rano jest mniej tlumow i zwykle spokojniejsza woda. To daje tez najlepsze swiatlo do zdjec i najwiekszy bufor na dalsze zwiedzanie.</p>
+          <div class="links">
+            <a class="btn btnSmall" href="https://maps.google.com/?q=Pier+33+San+Francisco" target="_blank" rel="noopener">Pier 33 (Maps)</a>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Po Alcatraz: Wharf + Lombard</strong>
+          <p>Po powrocie z wyspy najlepiej od razu zrobic lunch w okolicy Wharf, a potem szybki photo stop na Lombard Street.</p>
+          <div class="links">
+            <a class="btn btnSmall" href="https://maps.google.com/?q=Fishermans+Wharf" target="_blank" rel="noopener">Wharf (Maps)</a>
+            <a class="btn btnSmall" href="https://maps.google.com/?q=Lombard+Street" target="_blank" rel="noopener">Lombard (Maps)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="section card panelPad" id="contacts">
+      <h2>Wazne kontakty (w razie czego)</h2>
+
+      <div class="contactList" style="margin-top:12px">
+        <div class="contactCard">
+          <p class="who">Pawel Kolodziejski (Weszlo Travel)</p>
+          <p class="line">Koordynator wyjazdu. Pierwszy kontakt w sprawach organizacyjnych, logistycznych i pilnych.</p>
+          <a class="tel" href="tel:+48608609557">📞 +48 608 609 557</a>
+        </div>
+
+        <div class="contactCard">
+          <p class="who">Emergency backup (Michal)</p>
+          <p class="line">Kontakt awaryjny w sytuacjach, gdy nie da sie zlapac organizatorow lub w sytuacjach krytycznych.</p>
+          <a class="tel" href="tel:+48791415115">📞 +48 791 415 115</a>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:12px">
+        <strong>Uczestnicy – szybka lista</strong>
+        <p>Zalecenie: zapisac numery kluczowe offline + udostepniac lokalizacje na WhatsApp przy transferach.</p>
+        <div style="color:var(--muted); font-size:13px; line-height:1.7">
+          Dlugi: <a href="tel:+48723356326">+48 723 356 326</a> •
+          Lukasz: <a href="tel:+48603059721">+48 603 059 721</a> •
+          Maciej Szczesniak: <a href="tel:+48530851143">+48 530 851 143</a> •
+          Marek: <a href="tel:+48602235434">+48 602 235 434</a> •
+          Michal Wawerek: <a href="tel:+48888600492">+48 888 600 492</a> •
+          Przemek: <a href="tel:+48609546555">+48 609 546 555</a> •
+          Shimmy: <a href="tel:+48530871831">+48 530 871 831</a>
+          <br/>
+          +48 502 342 965 • +48 507 027 286 • +48 507 386 346 • +48 511 388 027 • +48 512 131 981 •
+          +48 533 335 610 • +48 570 585 251 • +48 601 390 869 • +48 606 450 334 • +48 608 405 447 •
+          +48 663 233 242 • +48 692 845 855 • +48 733 373 295 • +48 733 559 900 • +48 881 311 808 • +48 883 633 560
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div><b>Jak podpiac PDF?</b> Po deployu wrzuc PDF do folderu <code>/pdf</code> i ustaw link w przycisku „Pobierz PDF (FULL)”.</div>
+      <div>Grafiki: Unsplash (linki zewnetrzne). Jesli wolisz, moge przygotowac wersje offline (wgrane obrazy).</div>
+    </div>
+  </div>
+
+  <!-- Sticky CTA -->
+  <div class="sticky">
+    <div class="stickyInner">
+      <div class="stickyText">
+        <strong>USA Trip – szybkie akcje</strong>
+        <span>Mapy, PDF i kontakty pod reka</span>
+      </div>
+      <div class="stickyBtns">
+        <a class="btn btnSmall btnPrimary" href="#plan">Plan</a>
+        <a class="btn btnSmall" href="#maps">Mapy</a>
+        <a class="btn btnSmall" href="#contacts">Kontakty</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Podmien ten link po deployu, np. "/pdf/USA_trip_plan_FULL_ascii_with_descriptions.pdf"
+    // lub na pelny URL z Netlify/Vercel.
+    const pdfUrl = "/pdf/USA_trip_plan_FULL_ascii_with_descriptions.pdf";
+    const btn = document.getElementById("pdfMain");
+    if (btn) btn.href = pdfUrl;
+  </script>
+</body>
+</html>
